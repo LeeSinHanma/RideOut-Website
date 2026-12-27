@@ -5,12 +5,10 @@ export default function DownloadLink({ compact = false }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`download-link ${compact ? 'download-link-compact' : ''}`}
-      aria-label="Get RideOut beta on Google Play (opens in a new tab)"
+      aria-label="Get RideOut on Google Play (opens in a new tab)"
     >
-      <span className="material-symbols-outlined" aria-hidden="true">android</span>
+      <span className="material-symbols-outlined" aria-hidden="true">download</span>
       <span>{compact ? 'Google Play' : 'Get it on Google Play'}</span>
-      <span className="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
     </a>
   );
 }
-

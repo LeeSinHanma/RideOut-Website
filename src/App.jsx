@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import RideMission from './components/RideMission';
-import MascotIntroduction from './components/MascotIntroduction';
-import RyderCompanion from './components/RyderCompanion';
-import HowItWorks from './components/HowItWorks';
+import VideoStory from './components/VideoStory';
+import TryIt from './components/TryIt';
+import GetStarted from './components/GetStarted';
+import AfterRide from './components/AfterRide';
 import Plans from './components/Plans';
 import Faq from './components/Faq';
-import Features from './components/Features';
-import ShowcaseGallery from './components/ShowcaseGallery';
 import CtaSection from './components/CtaSection';
 import Footer from './components/Footer';
 import PrivacyPolicyModal from './components/PrivacyPolicyModal';
@@ -16,26 +14,6 @@ import TermsOfServiceModal from './components/TermsOfServiceModal';
 import AuthActionPage from './components/AuthActionPage';
 
 export default function App() {
-  useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    const elements = document.querySelectorAll('.section-heading, .surface-card, .gallery-stage, .promo-stage');
-    elements.forEach(element => {
-      element.classList.add('scroll-reveal');
-      observer.observe(element);
-    });
-    return () => {
-      observer.disconnect();
-      elements.forEach(element => element.classList.remove('scroll-reveal'));
-    };
-  }, []);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isAuthActionOpen, setIsAuthActionOpen] = useState(false);
@@ -177,21 +155,20 @@ export default function App() {
   }
 
   return (
-    <div className="bg-[#0F172A] min-h-screen text-[#DAE2FD] font-['Inter',sans-serif] selection:bg-[#0EA5E9] selection:text-white">
+    <div id="top" className="bg-[#0F172A] min-h-screen text-[#DAE2FD] font-['Inter',sans-serif] selection:bg-[#0EA5E9] selection:text-white">
       <Header />
 
-      <main id="main-content" tabIndex={-1} className="pt-20" onPlayCapture={event => {
+      <main id="main-content" tabIndex={-1} onPlayCapture={event => {
         event.currentTarget.querySelectorAll('audio, video').forEach(media => {
           if (media !== event.target) media.pause();
         });
       }}>
         <Hero />
-        <RideMission />
-        <HowItWorks />
-        <Features />
-        <ShowcaseGallery />
+        <VideoStory />
+        <TryIt />
+        <GetStarted />
+        <AfterRide />
         <Plans />
-        <MascotIntroduction />
         <Faq onPrivacyClick={handleOpenPrivacy} />
         <CtaSection />
       </main>
@@ -200,8 +177,6 @@ export default function App() {
         onPrivacyClick={handleOpenPrivacy} 
         onTermsClick={handleOpenTerms}
       />
-
-      <RyderCompanion hidden={isPrivacyOpen || isTermsOpen} />
 
       <PrivacyPolicyModal
         isOpen={isPrivacyOpen}
