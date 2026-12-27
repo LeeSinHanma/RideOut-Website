@@ -114,7 +114,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026
+              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 27, 2026
             </div>
           </div>
 
@@ -268,6 +268,8 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                 <li><strong>Device Telemetry:</strong> Device model, OS version, battery level, network connection state, and anti-spoofing integrity flags (<code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">position.isMocked</code>).</li>
                 <li><strong>Convoy Intercom & Emergency SOS Signals:</strong> Intercom preset button triggers (Gas Stop ⛽, Hazard ⚠️, Regroup 🐢, Rest Stop ☕) and Emergency SOS beacon alerts.</li>
                 <li><strong>Saved Favorite Places:</strong> User-scoped private saved location pins (Home 🏠, Work 💼, Usual Spot 📍) stored under your account.</li>
+                <li><strong>Promo Codes:</strong> The codes you redeem, when and how many times you redeemed them, and your free days of RideOut PRO. These records are deleted with your account.</li>
+                <li><strong>Google Play Purchases &amp; Pro Chips:</strong> The product you bought, Google Play's order number and purchase token, your UID, and the date. We also store your Pro Chip balance and which rides you used Pro Chips on. Google Play handles the payment, and we never receive your card or bank details. Your balance is deleted with your account. Purchase and Pro Chip use records are kept, so that a purchase or a Pro Chip cannot be counted twice and refunds can be handled.</li>
               </ul>
             </section>
 

@@ -114,7 +114,7 @@ export default function TermsOfServiceModal({ isOpen, onClose, onSwitchToPrivacy
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026
+              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 27, 2026
             </div>
           </div>
 
@@ -291,6 +291,12 @@ export default function TermsOfServiceModal({ isOpen, onClose, onSwitchToPrivacy
               </h3>
               <p>
                 RideOut offers an optional premium subscription tier (<strong>RideOut PRO</strong>). All subscription payments are processed exclusively through <strong>Google Play Store In-App Billing</strong> (<code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">in_app_purchase</code>). Subscriptions auto-renew unless canceled at least 24 hours prior to current billing period expiration in Google Play Store settings.
+              </p>
+              <p>
+                <strong>Pro Chips</strong> are one-time Google Play purchases, and we may also give them for free through promo codes. One Pro Chip unlocks RideOut PRO ride features for everyone on a single ride, and each ride accepts only one. Pro Chips do not expire. If the ride closes before it starts, the Pro Chip is returned to the rider who used it; once the ride has started, it is spent. Unused Pro Chips are lost if you delete your account.
+              </p>
+              <p>
+                <strong>Promo codes</strong> are free rewards from Saiken Studio that give Pro Chips or free days of RideOut PRO. They have no cash value and are not for sale, and each person may use a code once unless we say otherwise. Free days end on their own and never charge you.
               </p>
             </section>
 

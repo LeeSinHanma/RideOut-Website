@@ -1,7 +1,7 @@
 # Terms of Service for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** August 24, 2026  
+**Last Updated:** December 27, 2026  
 **Application Package ID:** `com.rideout.app`  
 
 ---
@@ -105,6 +105,19 @@ RideOut offers an optional premium subscription tier (**RideOut PRO**) providing
 ### 7.3 Cancellation & Refund Policy
 * **Cancellation Process:** You may cancel your RideOut PRO subscription at any time through your device's Google Play Store Subscription Settings (`Google Play Store > Profile > Payments & subscriptions > Subscriptions > RideOut PRO > Cancel subscription`). Cancellation stops future auto-renewals; you will maintain access to PRO features until the end of your current paid billing period.
 * **Refund Policy:** All refund requests, chargebacks, and payment disputes are subject to the official **Google Play Store Refund Policy**. Saiken Studio cannot directly issue cash refunds for purchases made through the Google Play Store interface.
+
+### 7.4 Pro Chips
+* **What a Pro Chip Is:** Pro Chips are sold in packs as one-time Google Play purchases. We may also give them for free through promo codes (Section 7.5). One Pro Chip unlocks RideOut PRO ride features (a larger rider limit, gas stops, trail colors, a longer trail, and that ride's stats) for everyone on a single ride. It is not a subscription, does not renew, and does not give any account RideOut PRO or its rider badge.
+* **Using a Pro Chip:** Any rider on the ride with a registered account may use one of their Pro Chips. Each ride accepts only one Pro Chip, which then belongs to that ride even if the rider who used it leaves.
+* **When a Pro Chip Is Returned:** If the ride closes before it starts, the Pro Chip is returned to the rider who used it. Once the ride has started, the Pro Chip is spent and is not returned, even if the ride ends early or closes after losing its connection.
+* **Expiry & Ownership:** Pro Chips do not expire. They stay with the registered account that bought or redeemed them and cannot be moved to another account. Unused Pro Chips are permanently lost when that account is deleted.
+* **Payments & Refunds:** The payment, pricing, and refund terms in Sections 7.2 and 7.3 also apply to Pro Chips you buy. If Google Play refunds a Pro Chip purchase, the refunded Pro Chips are removed from your remaining balance.
+
+### 7.5 Promo Codes
+* **What a Promo Code Is:** A promo code is a free reward from Saiken Studio that you redeem inside the app. It gives either Pro Chips or free days of RideOut PRO. Promo codes have no cash value, are not for sale, and cannot be exchanged for money.
+* **Using a Promo Code:** You need a registered account. Each person may use a promo code once, unless we say otherwise. A promo code may also have a total number of uses and an end date, and we may change or stop a promo code at any time.
+* **Free Days of RideOut PRO:** Free days end on their own. They never renew and never charge you. If you already have a paid RideOut PRO subscription, your free days are saved and start when that subscription ends.
+* **Account Deletion:** Promo code rewards stay with the account that redeemed them, and any that are unused are permanently lost when that account is deleted.
 
 ---
 

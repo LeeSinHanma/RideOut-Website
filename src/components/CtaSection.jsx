@@ -1,5 +1,6 @@
 import ryder from '../assets/ryder/thumbs.webp';
 import DownloadLink from './DownloadLink';
+import Ryder from './Ryder';
 
 export default function CtaSection() {
   return (
@@ -10,7 +11,7 @@ export default function CtaSection() {
           <p>On your next ride, no one gets left behind.</p>
           <DownloadLink />
         </div>
-        <img src={ryder} alt="Ryder giving a thumbs up" width="458" height="640" loading="lazy" decoding="async" />
+        <Ryder src={ryder} alt="Ryder giving a thumbs up" says="Ride safe!" width="458" height="640" />
       </div>
     </section>
   );

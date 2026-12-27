@@ -1,7 +1,7 @@
 # Privacy Policy for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** August 24, 2026  
+**Last Updated:** December 27, 2026  
 **Application Name:** RideOut  
 **Package Identifier:** `com.rideout.app`  
 **Data Controller / Operating Entity:** Saiken Studio  
@@ -98,6 +98,13 @@ We collect information directly provided by you, telemetry generated automatical
 * **App Check Attestation Tokens:** Device integrity payloads generated via Google Play Integrity (Android) and Apple App Attest (iOS) to combat API abuse and spoofed clients.
 * **Application Settings:** Local preferences stored on device including dark mode state, custom geofence radius settings, and onboarding flags.
 
+### 3.8 Promo Codes
+* **Promo Code Records:** When you redeem a promo code, we store the code, your account's UID, how many times you redeemed it, the date and time, and a random request ID that keeps one request from counting twice. If the code gives free days of RideOut PRO, we also store your saved days and when your free days end.
+
+### 3.9 Google Play Purchases & Pro Chips
+* **Purchase Records:** When you buy RideOut PRO or Pro Chips, Google Play handles the payment, and we never receive your card or bank details. We store the product you bought, Google Play's order number and purchase token, your account's UID, and the date.
+* **Pro Chip Records:** We store how many Pro Chips you have. For each Pro Chip you use, we store the ride's code and title, your account's UID, the date, and whether the chip was spent or returned.
+
 ---
 
 ## 4. How We Collect Information & Legal Bases for Processing
@@ -126,6 +133,8 @@ We process your data strictly for legitimate operational, safety, and core funct
 5. **Personalized Places & Ride History:** Storing private favorite spots and generating post-ride summary logs.
 6. **Infrastructure Security & Anti-Spoofing:** Enforcing Firebase App Check attestation and validating mock location flags locally to prevent GPS spoofing.
 7. **Pro Subscription Verification:** Validating RideOut PRO billing entitlements via Google Play and Apple App Store in-app purchase receipts.
+8. **Promo Codes:** Adding promo code rewards to your account and keeping each code within its limits.
+9. **Pro Chips:** Adding the Pro Chips you buy to your account, using them on rides, and returning them when a ride closes before it starts.
 
 We do **NOT** sell, rent, monetize, or trade your personal data or real-time location telemetry to data brokers, ad networks, or marketing partners.
 
@@ -174,6 +183,8 @@ When data is transmitted to the cloud, it is encrypted in transit via HTTPS/TLS 
 * `user_history/$uid/$sessionCode`: Completed ride summaries (distance, velocity, duration, trophies).
 * `user_saved_locations/$uid`: Private saved places.
 * `friends/$uid`, `invites/$uid`, `user_notifications/$uid`: Relationship and invite records.
+* `code_redemptions/$code_$uid`, `pro_gifts/$uid` (Google Cloud Firestore): Promo codes you redeemed and your free days of RideOut PRO.
+* `chip_wallets/$uid`, `chip_purchases/$purchase`, `chip_uses/$ride`, `claimed_purchases/$purchase` (Google Cloud Firestore): Your Pro Chip balance, your Google Play purchase records, and the rides your Pro Chips were used on.
 
 ---
 
@@ -186,6 +197,9 @@ RideOut operates a strict **Post-Session Privacy Protocol**. The moment a ride s
 * **Active Profile Data:** Retained for the duration of your registered account.
 * **Live GPS Coordinates:** Retained only during an active ride session; purged immediately upon session completion.
 * **Ride History & Saved Places:** Retained until manually deleted by you or upon account closure.
+* **Promo Code Records:** Retained until your account is deleted.
+* **Pro Chip Balance:** Retained until your account is deleted.
+* **Google Play Purchase Records & Pro Chip Use Records:** Kept after your account is deleted, so that a purchase or a Pro Chip cannot be counted twice and refunds can be handled.
 * **Inactive Session Rooms:** Abandoned or inactive room nodes older than 30 days are automatically purged by automated cleanup scripts.
 
 ---
@@ -203,7 +217,7 @@ We share data with trusted infrastructure providers bound by strict data process
 * **Google Cloud & Firebase (Google LLC):** Cloud hosting, database storage, user authentication, FCM notifications, and Play Integrity app check.
 * **Google Maps API (Google LLC):** Map tile rendering, reverse geocoding, and directions processing.
 * **Backend API Proxy (`onrender.com`):** Secure proxy backend for place autocomplete and geocoding requests.
-* **Google Play / Apple App Store:** In-app purchase verification for RideOut PRO subscriptions.
+* **Google Play / Apple App Store:** In-app purchase verification for RideOut PRO subscriptions and Pro Chips.
 
 ### 10.4 Statutory & Legal Disclosures
 We may disclose information if required by law, court order, subpoena, or to protect the safety of users or the public during life-threatening emergencies.
@@ -248,6 +262,8 @@ If you cannot access the app, you can request permanent deletion of your account
 1. Send an email to **`saikenstudio.app@gmail.com`** with the subject line: **`Account Deletion Request - RideOut`**.
 2. Include your registered email address and unique Rider Tag (e.g., `ALEX#8920`).
 3. Following identity verification, your data will be permanently deleted from Firebase Authentication, Realtime Database, and server logs within **thirty (30) business days**.
+
+Google Play purchase records and Pro Chip use records are kept after deletion, as explained in Section 9.
 
 ---
 

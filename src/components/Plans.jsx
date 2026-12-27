@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import Ryder from './Ryder';
 import proRyder from '../assets/ryder/pro.webp';
 
 const yearly = 990;
@@ -13,7 +15,15 @@ const pro = [
   ['Gold badge', 'A gold tag on your name for everyone on the ride.'],
 ];
 
+const billing = {
+  yearly: { label: 'Yearly', price: yearly, unit: 'a year', other: `Or ₱${monthly} a month.` },
+  monthly: { label: 'Monthly', price: monthly, unit: 'a month', other: `Or ₱${yearly} a year.` },
+};
+
 export default function Plans() {
+  const [pay, setPay] = useState('yearly');
+  const { price, unit, other } = billing[pay];
+
   return (
     <section id="plans" className="plans">
       <div className="page-container">
@@ -28,10 +38,16 @@ export default function Plans() {
             <ul>{free.map(item => <li key={item}><span className="material-symbols-outlined" aria-hidden="true">check</span>{item}</li>)}</ul>
           </article>
           <article className="plan plan-pro">
-            <img src={proRyder} alt="Ryder wearing the gold Pro visor" width="572" height="640" loading="lazy" decoding="async" />
+            <Ryder src={proRyder} alt="Ryder wearing the gold Pro visor" says="Para sa buong crew!" width="572" height="640" />
             <h3>RideOut Pro</h3>
-            <p className="price">₱{yearly}<span> a year</span></p>
-            <p>Or ₱{monthly} a month. Paying yearly saves you ₱{saved}.</p>
+            <p className="price" aria-live="polite"><span key={pay} className="price-now">₱{price}<small> {unit}</small></span></p>
+            <p>{other} Paying yearly saves you ₱{saved}.</p>
+            <fieldset className="billing">
+              <legend className="sr-only">Show the Pro price</legend>
+              {Object.entries(billing).map(([id, { label }]) => (
+                <label key={id}><input type="radio" name="billing" value={id} checked={pay === id} onChange={() => setPay(id)} className="sr-only" /><span>{label}</span></label>
+              ))}
+            </fieldset>
             <ul>{pro.map(([title, text]) => <li key={title}><span className="material-symbols-outlined" aria-hidden="true">check</span><div><strong>{title}</strong>{text}</div></li>)}</ul>
           </article>
         </div>

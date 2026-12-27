@@ -3,8 +3,8 @@ import LivePhone from '../ride/LivePhone';
 
 const moments = [
   { id: 'behind', title: 'Someone falls behind', color: 'amber', text: 'When a rider drops outside the group’s circle, you get an alert with their name and how far back they are.', sound: ['/audio/separation-alert.mp3', 'Hear the alert'] },
-  { id: 'gas', title: 'Someone needs gas', color: 'amber', text: 'Open the radio, tap Gas Stop, and the whole group knows. There are buttons for hazards, regrouping, rest stops and heavy rain too.' },
-  { id: 'sos', title: 'Someone gets a flat', color: 'red', text: 'Send an SOS or breakdown alert. Your group sees what’s wrong and exactly where you are.', sound: ['/audio/sos-alert.mp3', 'Hear the SOS siren'] },
+  { id: 'gas', button: 'radio', title: 'Someone needs gas', color: 'amber', text: 'Open the radio, tap Gas Stop, and the whole group knows. There are buttons for hazards, regrouping, rest stops and heavy rain too.' },
+  { id: 'sos', button: 'sos', title: 'Someone gets a flat', color: 'red', text: 'Send an SOS or breakdown alert. Your group sees what’s wrong and exactly where you are.', sound: ['/audio/sos-alert.mp3', 'Hear the SOS siren'] },
   { id: 'arrived', title: 'Everyone arrives', color: 'green', text: 'RideOut checks riders in as they reach the destination, so you know kumpleto kayo.' },
 ];
 
@@ -16,7 +16,7 @@ function SoundButton({ src, label }) {
     else { audio.current.currentTime = 0; audio.current.play().catch(() => setPlaying(false)); }
   };
   return (
-    <button type="button" className="text-link" onClick={toggle}>
+    <button type="button" className={playing ? 'text-link is-playing' : 'text-link'} onClick={toggle}>
       <span className="material-symbols-outlined" aria-hidden="true">{playing ? 'stop' : 'volume_up'}</span>{playing ? 'Stop' : label}
       <audio ref={audio} src={src} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
     </button>
@@ -25,10 +25,11 @@ function SoundButton({ src, label }) {
 
 export default function TryIt() {
   const [index, setIndex] = useState(0);
+  const [run, setRun] = useState(0);
   // The phone moves through the moments by itself until someone picks one.
   const [picked, setPicked] = useState(false);
   const next = useCallback(() => setIndex(i => (i + 1) % moments.length), []);
-  const pick = i => { setPicked(true); setIndex(i); };
+  const pick = i => { setPicked(true); setIndex(i); setRun(n => n + 1); };
   const moment = moments[index];
 
   return (
@@ -36,7 +37,7 @@ export default function TryIt() {
       <div className="page-container">
         <div className="section-copy">
           <h2>May nahuhuli? <span className="is-amber">Alam mo agad.</span></h2>
-          <p>Pick a moment from the ride and see what your group sees.</p>
+          <p>Pick a moment, or press the SOS and radio buttons on the phone, and see what your group sees.</p>
         </div>
         <div className="moments" role="group" aria-label="Moments from a ride">
           {moments.map((item, i) => (
@@ -51,7 +52,9 @@ export default function TryIt() {
             </div>
           ))}
         </div>
-        <LivePhone key={moment.id} scene={moment.id} onEnd={picked ? undefined : next} label={`RideOut’s live map. ${moment.title}: ${moment.text}`} />
+        <LivePhone scene={moment.id} run={run} onEnd={picked ? undefined : next} hint={!picked}
+          onTap={() => pick((index + 1) % moments.length)} onButton={name => pick(moments.findIndex(item => item.button === name))}
+          label={`RideOut’s live map. ${moment.title}: ${moment.text}`} />
       </div>
     </section>
   );
