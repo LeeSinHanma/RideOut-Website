@@ -79,7 +79,8 @@ export const loadMarkers = () => {
 
 export const rider = (name, s, extra) => ({ name, s, p: pointAt(s), ...extra });
 
-export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, riders = [], markerScale = 0.5, destination, pulse, trails = true }) {
+/** Draws one frame. Returns where each rider was drawn, and `toMap` to turn a spot on the canvas into a spot on the map. */
+export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, riders = [], markerScale = 0.5, destination, pulse, rings = [], trails = true }) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
   g.fillStyle = '#1b2536';
@@ -142,6 +143,10 @@ export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, rid
     g.globalAlpha = 1 - u; g.beginPath(); g.arc(...pulse.p, 9 + 52 * u, 0, 7);
     g.strokeStyle = '#EF4444'; g.lineWidth = 4 / thin; g.stroke();
   }
+  for (const ring of rings) {
+    g.globalAlpha = 1 - ring.u; g.beginPath(); g.arc(...ring.p, ring.r * easeOut(ring.u), 0, 7);
+    g.strokeStyle = '#38BDF8'; g.lineWidth = 4 / thin; g.stroke();
+  }
   g.globalAlpha = 1;
   g.setTransform(1, 0, 0, 1, 0, 0);
   const toScreen = p => [(p[0] - camera[0]) * zoom + W * ax, (p[1] - camera[1]) * zoom + H * ay];
@@ -151,10 +156,15 @@ export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, rid
     g.fillStyle = '#EF4444'; g.beginPath(); g.arc(x, y - r * 2.1, r, Math.PI * 0.86, Math.PI * 0.14); g.lineTo(x, y); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - r * 2.1, r * 0.38, 0, 7); g.fill();
   }
+  const spots = [];
   for (const r of [...riders].sort((a, b) => a.p[1] - b.p[1])) {
     const image = markers[r.name];
     if (!image?.naturalWidth) continue;
-    const [x, y] = toScreen(r.p); const w = image.width * markerScale; const h = image.height * markerScale;
-    g.drawImage(image, x - w / 2, y - h * 0.882, w, h);
+    const size = markerScale * (1 + (r.grow ?? 0));
+    const [x, y] = toScreen(r.p); const w = image.width * size; const h = image.height * size;
+    const top = y - h * (0.882 + (r.hop ?? 0));
+    g.drawImage(image, x - w / 2, top, w, h);
+    spots.push({ name: r.name, x: x - w / 2, y: top, w, h });
   }
+  return { spots, toMap: (x, y) => [(x - W * ax) / zoom + camera[0], (y - H * ay) / zoom + camera[1]] };
 }

@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import MapCanvas from './MapCanvas';
+import { wantsLessMotion } from '../hooks/useFeel';
 import { cameraAt, drawMap, easeInOut, easeOut, lerp, pointAt, progress, rider } from './map';
 import arrivedBanner from '../assets/v38/arrived_banner.webp';
 import fabs from '../assets/v38/fabs.webp';
@@ -92,19 +93,24 @@ const scenes = {
   },
 };
 
-export default function LivePhone({ scene, label, onEnd }) {
+// Buttons on the app's screen that people can really press: x, y, width and height, measured like the layers.
+const buttons = {
+  sos: { text: 'SOS button on the phone', box: [976, 1498, 160, 168] },
+  radio: { text: 'Radio button on the phone', box: [976, 1666, 160, 168] },
+};
+const middleOf = element => { const box = element.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; };
+
+function Scene({ scene, label, onEnd, onOwner }) {
   const { length, still, show, map, tap, owner } = scenes[scene];
   const start = useRef(null);
   const ended = useRef(false);
-  const describe = t => JSON.stringify([show(t).filter(Boolean), Boolean(tap?.(t)), owner?.(t) ?? '']);
-  const initial = describe(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? still : 0);
-  const [view, setView] = useState(initial);
-  const [visible, tapping, phoneOwner] = JSON.parse(view);
+  const describe = t => JSON.stringify([show(t).filter(Boolean), Boolean(tap?.(t))]);
+  const [view, setView] = useState(() => describe(wantsLessMotion() ? still : 0));
+  const [visible, tapping] = JSON.parse(view);
 
   const draw = useCallback((context, W, H, seconds) => {
-    const paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     start.current ??= seconds;
-    let t = paused ? still : seconds - start.current;
+    let t = wantsLessMotion() ? still : seconds - start.current;
     if (t >= length) {
       if (onEnd && !ended.current) { ended.current = true; onEnd(); }
       start.current = seconds;
@@ -113,23 +119,54 @@ export default function LivePhone({ scene, label, onEnd }) {
     const unit = W / 585;
     const options = map(t);
     drawMap(context, W, H, { markerScale: 0.68 * unit, ...options, zoom: options.zoom * unit });
-    setView(JSON.stringify([show(t).filter(Boolean), Boolean(tap?.(t)), owner?.(t) ?? '']));
-  }, [length, still, show, map, tap, owner, onEnd]);
+    setView(JSON.stringify([show(t).filter(Boolean), Boolean(tap?.(t))]));
+    onOwner(owner?.(t) ?? '');
+  }, [length, still, show, map, tap, owner, onEnd, onOwner]);
+
+  return (
+    <div className="phone-picture" role="img" aria-label={label}>
+      <MapCanvas draw={draw} still={still} className="phone-map" />
+      <span className="phone-clock">9:30</span>
+      {Object.entries(layers).filter(([name]) => scene === 'lobby' ? /obby/.test(name) : !/obby/.test(name)).map(([name, [src, x, y, width, motion]]) => (
+        <img key={name} src={src} alt="" decoding="async" data-motion={motion} className={visible.includes(name) ? 'phone-layer is-shown' : 'phone-layer'}
+          style={{ left: `${x / 11.7}%`, top: `${y / 25.32}%`, width: `${width / 11.7}%` }} />
+      ))}
+      <span className={tapping ? 'phone-tap is-shown' : 'phone-tap'} />
+    </div>
+  );
+}
+
+/**
+ * A phone playing one scene. A new `run` plays the scene again from the start.
+ * `onTap` runs when the screen is touched, and `onButton(name)` when one of the app's buttons is.
+ */
+export default function LivePhone({ scene, run = 0, label, onEnd, onTap, onButton, hint }) {
+  const [owner, setOwner] = useState('');
+  const [touch, setTouch] = useState(null);
+
+  const touched = event => {
+    const button = event.target.closest('button');
+    const box = event.currentTarget.getBoundingClientRect();
+    // A press from the keyboard or a screen reader has no spot of its own, so mark the middle.
+    const spot = event.detail ? { x: event.clientX, y: event.clientY } : middleOf(button ?? event.currentTarget);
+    setTouch({ id: event.timeStamp, left: `${((spot.x - box.left) / box.width) * 100}%`, top: `${((spot.y - box.top) / box.height) * 100}%` });
+    if (button) onButton(button.dataset.button);
+    else onTap();
+  };
 
   return (
     <div className="live-phone">
-      <div className="phone-frame" role="img" aria-label={label}>
-        <div className="phone-screen">
-          <MapCanvas draw={draw} still={still} className="phone-map" />
-          <span className="phone-clock">9:30</span>
-          {Object.entries(layers).filter(([name]) => scene === 'lobby' ? /obby/.test(name) : !/obby/.test(name)).map(([name, [src, x, y, width, motion]]) => (
-            <img key={name} src={src} alt="" decoding="async" data-motion={motion} className={visible.includes(name) ? 'phone-layer is-shown' : 'phone-layer'}
-              style={{ left: `${x / 11.7}%`, top: `${y / 25.32}%`, width: `${width / 11.7}%` }} />
+      <div className="phone-frame">
+        <div className={onTap ? 'phone-screen can-tap' : 'phone-screen'} onClick={onTap && touched}>
+          <Scene key={`${scene}-${run}`} scene={scene} label={label} onEnd={onEnd} onOwner={setOwner} />
+          {onButton && Object.entries(buttons).map(([name, { text, box: [x, y, width, height] }]) => (
+            <button key={name} type="button" className={hint ? 'phone-button is-hinting' : 'phone-button'} data-button={name} aria-label={text}
+              style={{ left: `${x / 11.7}%`, top: `${y / 25.32}%`, width: `${width / 11.7}%`, height: `${height / 25.32}%` }} />
           ))}
-          <span className={tapping ? 'phone-tap is-shown' : 'phone-tap'} />
+          {touch && <span key={touch.id} className="phone-touch" style={{ left: touch.left, top: touch.top }} />}
         </div>
       </div>
-      {owner && <p className="phone-owner">{phoneOwner}</p>}
+      {owner && <p className="phone-owner">{owner}</p>}
     </div>
   );
 }

@@ -12,8 +12,10 @@ import Footer from './components/Footer';
 import PrivacyPolicyModal from './components/PrivacyPolicyModal';
 import TermsOfServiceModal from './components/TermsOfServiceModal';
 import AuthActionPage from './components/AuthActionPage';
+import { usePhoneTilt } from './hooks/useFeel';
 
 export default function App() {
+  usePhoneTilt();
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isAuthActionOpen, setIsAuthActionOpen] = useState(false);
