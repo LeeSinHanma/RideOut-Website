@@ -9,7 +9,7 @@ const free = ['Up to 3 riders', 'Live map and group circle', 'Radio alerts and S
 const pro = [
   ['Up to 10 riders', 'Host the whole crew.'],
   ['Gas stops', 'Pick a nearby station and reroute the group.'],
-  ['Ride stats', 'Speed graph, climb and cornering after each ride.'],
+  ['Ride stats', 'Your average and top speed right after the ride.'],
   ['Trail colors', '5 bright colors for your trail on the map.'],
   ['Longer trail', 'See 6 times farther back.'],
   ['Gold badge', 'A gold tag on your name for everyone on the ride.'],
