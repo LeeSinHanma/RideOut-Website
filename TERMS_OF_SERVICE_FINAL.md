@@ -1,7 +1,7 @@
 # Terms of Service for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** December 27, 2026  
+**Last Updated:** December 31, 2026  
 **Application Package ID:** `com.rideout.app`  
 
 ---
@@ -86,7 +86,7 @@ You agree to use RideOut solely for lawful, non-commercial personal recreation. 
 3. **Harassment & Abuse:** Transmitting abusive, vulgar, threatening, discriminatory, or harassing content via custom ride titles, display names, or emergency alert notes.
 4. **Impersonation:** Creating an account or rider profile using another person's name, trademark, or identity without authorization.
 5. **Security & App Check Circumvention:** Attempting to bypass, disable, decompile, or tamper with Firebase App Check attestation, Play Integrity checks, or anti-GPS spoofing controls (`position.isMocked`).
-6. **Backend Exploitation & Automated Abuse:** Scripting, botting, rate-limit bypassing, or executing automated HTTP/API requests against our backend proxy server (`https://rideout-backend.onrender.com`), Firebase Realtime Database endpoints, or Google Maps APIs.
+6. **Backend Exploitation & Automated Abuse:** Scripting, botting, rate-limit bypassing, or executing automated HTTP/API requests against our backend server, Firebase Realtime Database endpoints, or Google Maps APIs.
 7. **Reverse Engineering:** Reverse-engineering, decompiling, disassembling, or attempting to derive the source code or underlying algorithms of the Application.
 8. **Commercial Exploitation:** Renting, leasing, reselling, or using RideOut for commercial fleet management or commercial ride-hailing services without our prior written approval.
 
@@ -95,7 +95,7 @@ You agree to use RideOut solely for lawful, non-commercial personal recreation. 
 ## 7. Subscriptions, Payments & RideOut PRO
 
 ### 7.1 RideOut PRO Subscription Tier
-RideOut offers an optional premium subscription tier (**RideOut PRO**) providing enhanced features, such as custom rider showcase badges, advanced statistical history, and exclusive app personalization.
+RideOut offers an optional premium subscription tier (**RideOut PRO**) providing enhanced features: a larger rider limit, gas stops, more planned stops, trail colors, a longer trail, ride stats, and a gold rider badge.
 
 ### 7.2 In-App Purchase Billing (Google Play Store)
 * **Payment Processor:** All subscription transactions, currency conversions, billing cycles, and payments for RideOut PRO are processed exclusively through **Google Play Store In-App Billing** (`in_app_purchase`). Saiken Studio does not directly collect, store, or process credit card numbers or banking credentials.
@@ -107,7 +107,7 @@ RideOut offers an optional premium subscription tier (**RideOut PRO**) providing
 * **Refund Policy:** All refund requests, chargebacks, and payment disputes are subject to the official **Google Play Store Refund Policy**. Saiken Studio cannot directly issue cash refunds for purchases made through the Google Play Store interface.
 
 ### 7.4 Pro Chips
-* **What a Pro Chip Is:** Pro Chips are sold in packs as one-time Google Play purchases. We may also give them for free through promo codes (Section 7.5). One Pro Chip unlocks RideOut PRO ride features (a larger rider limit, gas stops, trail colors, a longer trail, and that ride's stats) for everyone on a single ride. It is not a subscription, does not renew, and does not give any account RideOut PRO or its rider badge.
+* **What a Pro Chip Is:** Pro Chips are sold in packs as one-time Google Play purchases. We may also give them for free through promo codes (Section 7.5). One Pro Chip unlocks RideOut PRO ride features (a larger rider limit, gas stops, more planned stops, trail colors, a longer trail, and that ride's stats) for everyone on a single ride. It is not a subscription, does not renew, and does not give any account RideOut PRO or its rider badge.
 * **Using a Pro Chip:** Any rider on the ride with a registered account may use one of their Pro Chips. Each ride accepts only one Pro Chip, which then belongs to that ride even if the rider who used it leaves.
 * **When a Pro Chip Is Returned:** If the ride closes before it starts, the Pro Chip is returned to the rider who used it. Once the ride has started, the Pro Chip is spent and is not returned, even if the ride ends early or closes after losing its connection.
 * **Expiry & Ownership:** Pro Chips do not expire. They stay with the registered account that bought or redeemed them and cannot be moved to another account. Unused Pro Chips are permanently lost when that account is deleted.
@@ -134,7 +134,7 @@ RideOut offers an optional premium subscription tier (**RideOut PRO**) providing
 RideOut integrates with third-party software development kits (SDKs) and cloud APIs to deliver mapping, database, authentication, and backend proxy services:
 * **Google Maps Platform:** Provides map rendering, geocoding, and directions routing ([Google Maps Terms of Service](https://cloud.google.com/maps-platform/terms)).
 * **Firebase Cloud Infrastructure (Google LLC):** Provides Realtime Database, Authentication, App Check, and Cloud Messaging ([Firebase Terms of Service](https://firebase.google.com/terms)).
-* **Render Web Hosting (`onrender.com`):** Hosts the secure backend API proxy server for places autocomplete and geocoding requests.
+* **DigitalOcean:** Hosts our backend server, which handles place search, geocoding, directions, notifications, purchase checks, promo codes, and account deletion.
 
 Saiken Studio is not responsible for outages, service interruptions, API deprecations, or data errors originating from these third-party infrastructure providers.
 

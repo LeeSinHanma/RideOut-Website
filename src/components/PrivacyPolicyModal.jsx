@@ -114,7 +114,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 27, 2026
+              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 31, 2026
             </div>
           </div>
 
@@ -264,6 +264,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-300">
                 <li><strong>Real-Time Location & GPS Telemetry:</strong> Latitude, longitude, altitude, heading degree, velocity, and timestamp telemetry transmitted during an active ride room session.</li>
+                <li><strong>Ride Stops:</strong> The name and coordinates of each stop planned for a ride, each gas stop, and each stop a rider asks for. For a stop you ask for, we also store your display name, your UID, the type of stop, the time, and the Ride Master's answer. While the group is at a stop, we store when it arrived and which riders are there.</li>
                 <li><strong>Account & Profile Identifiers:</strong> Email address, Google account profile picture, display name, and unique Rider Tag (e.g. <code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">ALEX#8920</code>).</li>
                 <li><strong>Device Telemetry:</strong> Device model, OS version, battery level, network connection state, and anti-spoofing integrity flags (<code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">position.isMocked</code>).</li>
                 <li><strong>Convoy Intercom & Emergency SOS Signals:</strong> Intercom preset button triggers (Gas Stop ⛽, Hazard ⚠️, Regroup 🐢, Rest Stop ☕) and Emergency SOS beacon alerts.</li>
@@ -284,6 +285,9 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                 </p>
                 <p className="text-xs">
                   RideOut enforces strict data minimization. Live latitude and longitude coordinates transmitted during a ride room session are held in temporary memory exclusively for the duration of that active ride. When the session host ends the ride, raw GPS telemetry nodes (<code className="bg-[#0B1326] px-1 py-0.5 rounded text-sky-400">rides/$code/participants</code>) are <strong>automatically and permanently purged</strong> from Firebase Realtime Database within 24 hours.
+                </p>
+                <p className="text-xs">
+                  A ride's stops and stop requests are kept with the ride's record after the ride ends, and deleted together with it within 30 days.
                 </p>
               </div>
             </section>

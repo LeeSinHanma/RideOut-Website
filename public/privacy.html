@@ -114,7 +114,7 @@
   <header>
     <h1>RideOut Privacy Policy</h1>
     <div class="meta">
-      Package Identifier: com.rideout.app | Legal Entity: Saiken Studio | Effective: August 24, 2026 | Updated: December 27, 2026
+      Package Identifier: com.rideout.app | Legal Entity: Saiken Studio | Effective: August 24, 2026 | Updated: December 31, 2026
     </div>
     <div class="actions">
       <a href="/RideOut_Privacy_Policy.pdf" target="_blank" download="RideOut_Privacy_Policy.pdf" class="btn">Download / View Official PDF</a>
@@ -144,6 +144,7 @@
     <ul>
       <li><strong>Account & Identity Information:</strong> Email address, display name, unique Firebase User Identifier (UID), and profile photo URL obtained via Google Authentication. Guest Mode generates an anonymous local UID. Passwords are encrypted directly by Firebase Authentication.</li>
       <li><strong>Real-Time Location & Telemetry:</strong> Latitude, longitude, altitude, GPS accuracy radius (meters), speed (km/h), bearing heading angle (degrees 0–360°), and timestamped breadcrumbs collected strictly during active ride sessions.</li>
+      <li><strong>Ride Stops:</strong> The name and coordinates of each stop planned for a ride, each gas stop, and each stop a rider asks for. For a stop you ask for, we also store your display name, your UID, the type of stop, the time, and the Ride Master's answer. While the group is at a stop, we store when it arrived and which riders are there.</li>
       <li><strong>Convoy Communications & Safety Alerts:</strong> Preset walkie-talkie signal callouts (Gas Stop Needed, Hazard Ahead, Regroup, Rest Stop, Heavy Rain) and Emergency SOS beacons containing exact GPS coordinates.</li>
       <li><strong>User-Saved Locations:</strong> Private user-saved spots (Home, Work, Usual Spot, Scenic View) containing custom labels, formatted addresses, and coordinates.</li>
       <li><strong>Aggregate Ride History:</strong> Total distance covered (km), average/maximum speed, ride duration (minutes), participant counts, and milestone trophies recorded post-session.</li>
@@ -173,6 +174,7 @@
   <section>
     <h2>6. Post-Session Location Privacy Protocol</h2>
     <p>RideOut enforces a strict <strong>Post-Session Privacy Protocol</strong>. When a ride session is ended by the host, raw latitude, longitude, and elevation coordinates are <strong>permanently and automatically wiped</strong> from our cloud database (<code>rides/$code/participants</code>). Only aggregate non-sensitive summary totals (total distance, duration, average speed) remain in your private ride history log.</p>
+    <p>A ride's stops and stop requests are kept with the ride's record after the ride ends, and deleted together with it within 30 days.</p>
   </section>
 
   <section>
