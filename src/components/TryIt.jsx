@@ -4,6 +4,7 @@ import LivePhone from '../ride/LivePhone';
 const moments = [
   { id: 'behind', title: 'Someone falls behind', color: 'amber', text: 'When a rider drops outside the group’s circle, you get an alert with their name and how far back they are.', sound: ['/audio/separation-alert.mp3', 'Hear the alert'] },
   { id: 'gas', button: 'radio', title: 'Someone needs gas', color: 'amber', text: 'Open the radio, tap Gas Stop, and the whole group knows. There are buttons for hazards, regrouping, rest stops and heavy rain too.' },
+  { id: 'hungry', title: 'Someone gets hungry', color: 'amber', text: 'Anyone can hold the map to ask for a stop. When the Ride Master approves, the whole group is rerouted there.' },
   { id: 'sos', button: 'sos', title: 'Someone gets a flat', color: 'red', text: 'Send an SOS or breakdown alert. Your group sees what’s wrong and exactly where you are.', sound: ['/audio/sos-alert.mp3', 'Hear the SOS siren'] },
   { id: 'arrived', title: 'Everyone arrives', color: 'green', text: 'RideOut checks riders in as they reach the destination, so you know kumpleto kayo.' },
 ];

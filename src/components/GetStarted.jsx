@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import LivePhone from '../ride/LivePhone';
 import { useSeen, wantsLessMotion } from '../hooks/useFeel';
+import RyderHand from '../ride/RyderHand';
 import Ryder from './Ryder';
 import home from '../assets/v38/screen_home.webp';
-import plan from '../assets/v38/screen_plan.webp';
+import plan from '../assets/v41/screen_plan.webp';
 import ryder from '../assets/ryder/ready.webp';
 
 // `tap` is where the app's own button sits on the picture.
 const steps = [
   { title: 'Start a ride', text: 'Or join a friend’s ride with their code.', image: home, alt: 'RideOut home screen with Start a ride and Join buttons, and Practice with Ryder below', tap: ['33%', '66.4%'], press: 'Press Start a ride and go to step 2' },
-  { title: 'Pick the route', text: 'Set the start and destination, then compare routes, with or without tolls.', image: plan, alt: 'Route preview from SM Southmall to Tagaytay Picnic Grove with two routes to choose from', tap: ['26%', '89%'], press: 'Press the first route and go to step 3' },
+  { title: 'Pick the route', text: 'Set the start and destination, then tap + to add a stop on the way. Take the tolls or skip them.', image: plan, alt: 'Route preview from SM Southmall to Tagaytay Picnic Grove with one stop at Nuvali', tap: ['65%', '94%'], press: 'Press Use This Route and go to step 3' },
   { title: 'Share the code', text: 'Your group joins, and everyone is on the same map.' },
 ];
 
@@ -61,7 +62,7 @@ export default function GetStarted() {
                     <button type="button" className="phone-frame" aria-label={step.press} aria-describedby={`step-${i}`} onClick={() => press(i)}>
                       <span className="phone-screen">
                         <img id={`step-${i}`} src={step.image} alt={step.alt} loading="lazy" decoding="async" width="720" height="1624" />
-                        <span className={pressed === i ? 'phone-tap is-shown is-down' : 'phone-tap'} style={{ left: step.tap[0], top: step.tap[1] }} />
+                        <RyderHand at={step.tap} state={pressed === i ? 'is-shown is-down' : ''} />
                       </span>
                     </button>
                   )

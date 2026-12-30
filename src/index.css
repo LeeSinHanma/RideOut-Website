@@ -86,10 +86,10 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
   /* Phones */
   .phone-frame { container-type: inline-size; border: 1px solid #475569; border-radius: 13% / 6%; padding: 2.4%; background: #05080f; box-shadow: 0 30px 70px #0008; transform: perspective(70rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .35s var(--settle), translate .55s var(--settle), scale .55s var(--settle), filter .45s, border-color .3s, box-shadow .3s; }
   button.phone-frame { display: block; width: 100%; cursor: pointer; }
-  .phone-screen { display: block; position: relative; overflow: hidden; border-radius: 11cqw; background: var(--night); }
-  .phone-screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone-screen { display: block; position: relative; border-radius: 11cqw; background: var(--night); }
+  .phone-screen > img { display: block; border-radius: inherit; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .phone-screen { aspect-ratio: 390 / 844; }
-  .phone-picture { position: absolute; inset: 0; }
+  .phone-picture { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
   .phone-map { position: absolute; inset: 0; width: 100%; height: 100%; }
   .phone-clock { position: absolute; top: 1.1%; left: 9%; font-size: 3.6cqw; font-weight: 700; color: white; }
   .phone-layer { position: absolute; max-width: none; opacity: 0; transition: opacity .2s, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
@@ -97,9 +97,14 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
   .phone-layer[data-motion="drop"] { transform: translateY(-45%); }
   .phone-layer[data-motion="rise"] { transform: translateY(100%); }
   .phone-layer[data-motion].is-shown { transform: none; }
-  .phone-tap { position: absolute; left: 26%; top: 69.6%; width: 15%; aspect-ratio: 1; margin: -7.5% 0 0 -7.5%; border-radius: 50%; background: #ffffff59; border: 2px solid white; opacity: 0; transform: scale(1.6); transition: opacity .2s, transform .3s; }
-  .phone-tap.is-shown { opacity: 1; transform: scale(.85); }
-  .phone-tap.is-down { background: #ffffffa6; transform: scale(.62); transition-duration: .1s; }
+  /* Ryder's glove presses the screen, and may reach past the edge of the page. The fingertip is a third of the way across the picture, near its top. */
+  .try-it, .get-started { overflow-x: clip; }
+  .phone-hand { position: absolute; z-index: 1; width: 30%; aspect-ratio: 330 / 470; margin: -3.1% 0 0 -10.2%; transform-origin: 34% 7.2%; translate: 45% 55%; rotate: -27deg; opacity: 0; pointer-events: none; transition: opacity .2s, translate .4s var(--settle), scale .15s; }
+  .phone-hand img { position: relative; width: 100%; height: 100%; filter: drop-shadow(.5rem .75rem .5rem #03081499); }
+  .phone-hand::before { content: ''; position: absolute; left: 34%; top: 7.2%; width: 60%; aspect-ratio: 1; margin: -30% 0 0 -30%; border-radius: 50%; border: 2px solid white; background: #ffffff40; opacity: 0; transform: scale(1.5); transition: opacity .4s, transform .4s ease-out; }
+  .phone-hand.is-shown { opacity: 1; translate: 7% 7%; }
+  .phone-hand.is-down { translate: 0 0; scale: .9; transition-duration: .2s, .1s, .1s; }
+  .phone-hand.is-down::before { opacity: 1; transform: scale(.6); transition-duration: .05s; }
   .phone-screen.can-tap { cursor: pointer; }
   .phone-button { position: absolute; border-radius: 26%; cursor: pointer; transition: background-color .2s, transform .25s var(--spring); }
   .phone-button:active { transform: scale(.88); background: #ffffff40; }
@@ -201,20 +206,30 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
   .price { margin-block: .5rem .75rem; font-family: var(--font-sign); font-size: 3.25rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: white; }
   .price-now { display: inline-block; animation: price-in .4s var(--spring); }
   .price small { font-family: var(--font-inter); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--soft); }
-  .billing { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: 1.125rem; padding: 4px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 999px; background: var(--night); }
-  .billing::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--gold); transition: transform .35s var(--settle); }
-  .billing:has([value="monthly"]:checked)::before { transform: translateX(100%); }
+  .billing { --options: 2; position: relative; display: inline-grid; grid-template-columns: repeat(var(--options), 1fr); margin-top: 1.125rem; padding: 4px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 999px; background: var(--night); }
+  .billing::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--options)); border-radius: 999px; background: var(--gold); transition: transform .35s var(--settle); }
+  .billing:has(label:nth-of-type(2) > :checked)::before { transform: translateX(100%); }
+  .billing:has(label:nth-of-type(3) > :checked)::before { transform: translateX(200%); }
   .billing label { position: relative; display: grid; place-items: center; min-height: 2.5rem; padding-inline: 1.25rem; border-radius: 999px; font-size: .9375rem; font-weight: 700; color: var(--soft); cursor: pointer; transition: color .25s, transform .2s var(--settle); }
   .billing label:active { transform: scale(.95); }
   .billing label:has(:checked) { color: #1b1a22; }
   .billing label:has(:focus-visible) { outline: 2px solid #7dd3fc; outline-offset: 4px; }
-  .plan > p:not(.price) { line-height: 1.6; color: var(--soft); }
+  .plan > p:not(.price), .chip-pack > p:not(.price) { line-height: 1.6; color: var(--soft); }
   .plan ul { display: grid; gap: 1rem; margin-top: 1.75rem; }
   .plan li { display: flex; gap: .625rem; line-height: 1.5; }
   .plan li .material-symbols-outlined { color: var(--blue); transition: transform .3s var(--spring); }
-  .plan-pro li { color: var(--soft); }
-  .plan-pro li .material-symbols-outlined { color: var(--gold); }
-  .plan-pro li strong { display: block; color: white; }
+  .plan:not(:first-child) li { color: var(--soft); }
+  .plan:not(:first-child) li .material-symbols-outlined { color: var(--gold); }
+  .plan li strong { display: block; color: white; }
+  .plan-chips { display: grid; grid-template-columns: 6rem 1fr; gap: 0 1.25rem; border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+  .plan-chips > img { grid-row: 1 / 3; align-self: center; width: 100%; height: auto; animation: chip-in .45s var(--spring); transition: transform .4s var(--spring); }
+  .plan-chips h3 { color: var(--gold); }
+  .plan-chips .billing { --options: 3; }
+  .plan-chips :where(ul, .billing, p:not(.price)) { grid-column: 1 / -1; }
+  .plan-chips .billing label { padding-inline: .75rem; white-space: nowrap; }
+  .chip-pack { display: contents; }
+  .plan-chips .price { margin-bottom: 1rem; }
+  .plan-chips .price small { display: block; margin-top: .375rem; }
 
   .faq > .page-container { display: grid; gap: 1.5rem; }
   .faq details { border-top: 1px solid var(--line); }
@@ -246,6 +261,11 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
     .hero-video-link { display: inline-flex; }
     .practice { grid-template-columns: 10rem 1fr; gap: 2rem; }
     .plan { padding: 2.25rem; }
+    .plan-chips { grid-template-columns: 9rem 1fr; gap: 0 2rem; }
+    .plan-chips > img { grid-row: auto; }
+    .chip-pack { display: block; }
+    .plan-chips .price small { display: inline; }
+    .plan-chips .billing label { padding-inline: 1.25rem; }
     .plan-pro > .ryder { width: 10rem; top: -1.5rem; right: 1.5rem; }
   }
 
@@ -269,6 +289,8 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
     .after-ride .section-copy { align-self: end; }
     .plan-grid { grid-template-columns: 1fr 1.5fr; }
     .plan-pro ul { grid-template-columns: 1fr 1fr; }
+    .plan-chips { grid-column: 1 / -1; grid-template-columns: 11rem 1fr 1.25fr; gap: 0 2.5rem; align-items: center; }
+    .plan-chips ul { grid-column: auto; margin-top: 0; }
     .faq > .page-container { grid-template-columns: 1fr 1.7fr; gap: 4rem; }
     .closing > .page-container { grid-template-columns: 1.5fr 1fr; align-items: end; justify-items: start; text-align: left; }
     .closing .section-copy { padding-bottom: 6rem; }
@@ -296,9 +318,11 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
     .moment > button:hover::before, .kept button:hover::before { transform: scale(1.3); }
     .steps li:hover::after { transform: scale(1.35); }
     .steps li:hover .phone-frame { translate: 0 -.5rem; }
-    .steps button.phone-frame:is(:hover, :focus-visible) .phone-tap:not(.is-down) { opacity: 1; transform: scale(.95); }
+    .steps button.phone-frame:is(:hover, :focus-visible) .phone-hand:not(.is-down) { opacity: 1; translate: 7% 7%; }
     .after-phones[data-seen] .phone-frame:hover { filter: none; }
     .plan:hover { transform: translateY(-.375rem); border-color: var(--line-lit); box-shadow: 0 24px 50px #0006; }
+    .plan-chips:hover { border-color: var(--gold); }
+    .plan-chips:hover > img { transform: rotate(-6deg) scale(1.05); }
     .plan-pro:hover { border-color: var(--gold); box-shadow: 0 24px 60px #ffc10726; }
     .plan li:hover .material-symbols-outlined { transform: scale(1.35) rotate(-8deg); }
     .billing label:hover:not(:has(:checked)) { color: white; }
@@ -307,17 +331,18 @@ a:focus-visible, button:not(.phone-frame, .phone-button, .video-play):focus-visi
     .faq details:not([open]) summary:hover .material-symbols-outlined { transform: translateY(3px); }
   }
 
-  /* With no pointer to show what can be pressed, the finger mark does. */
+  /* With no pointer to show what can be pressed, Ryder's hand does. */
   @media (hover: none) {
-    .steps button .phone-tap:not(.is-down) { opacity: 1; transform: scale(1.05); animation: tap-here 2.4s ease-in-out infinite; }
+    .steps button .phone-hand:not(.is-down) { opacity: 1; translate: 7% 7%; animation: tap-here 2.4s ease-in-out infinite; }
   }
 }
 
 @keyframes throb { to { transform: scale(1.25); } }
 @keyframes hint { 0% { opacity: 0; transform: scale(.9); } 15% { opacity: .9; } 55%, 100% { opacity: 0; transform: scale(1.45); } }
 @keyframes ripple { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.5); } }
-@keyframes tap-here { 0%, 100% { transform: scale(1.05); } 50% { transform: scale(.78); } }
+@keyframes tap-here { 0%, 40%, 100% { translate: 9% 9%; } 60% { translate: 0 0; scale: .92; } }
 @keyframes dot-in { from { transform: scale(0); } }
+@keyframes chip-in { from { opacity: 0; transform: rotate(-14deg) scale(.7); } }
 @keyframes price-in { from { opacity: 0; transform: translateY(.5rem); } }
 
 @media (prefers-reduced-motion: reduce) {
