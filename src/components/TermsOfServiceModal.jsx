@@ -114,7 +114,7 @@ export default function TermsOfServiceModal({ isOpen, onClose, onSwitchToPrivacy
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 27, 2026
+              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 31, 2026
             </div>
           </div>
 

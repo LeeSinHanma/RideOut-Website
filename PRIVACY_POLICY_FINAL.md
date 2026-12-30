@@ -1,7 +1,7 @@
 # Privacy Policy for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** December 27, 2026  
+**Last Updated:** December 31, 2026  
 **Application Name:** RideOut  
 **Package Identifier:** `com.rideout.app`  
 **Data Controller / Operating Entity:** Saiken Studio  
@@ -78,6 +78,7 @@ We collect information directly provided by you, telemetry generated automatical
 * **Live GPS Coordinates:** During an active ride session, we collect real-time latitude, longitude, altitude, and accuracy radius (meters).
 * **Movement Dynamics:** Real-time speed (km/h), bearing heading angle (degrees 0–360°), online presence heartbeats, and timestamped breadcrumb telemetry.
 * **Geofence & Milestone Events:** Proximity calculations relative to designated convoy departure points, lead rider anchors, and arrival destinations.
+* **Ride Stops:** The name and coordinates of each stop planned for a ride, each gas stop, and each stop a rider asks for. For a stop you ask for, we also store your display name, your UID, the type of stop, the time, and the Ride Master's answer. While the group is at a stop, we store when it arrived and which riders are there.
 
 ### 3.3 Convoy Communications & Safety Alerts
 * **Glove Radio Signals:** Preset walkie-talkie signal triggers (Gas Stop Needed, Hazard Ahead, Regroup, Rest Stop, Heavy Rain) including sender UID, vehicle category, and timestamp.
@@ -110,7 +111,7 @@ We collect information directly provided by you, telemetry generated automatical
 ## 4. How We Collect Information & Legal Bases for Processing
 
 ### 4.1 Collection Channels
-1. **Direct User Submission:** Inputs provided when creating an account, updating profiles, saving favorite locations, or dispatching radio signals.
+1. **Direct User Submission:** Inputs provided when creating an account, updating profiles, saving favorite locations, planning or asking for stops, or dispatching radio signals.
 2. **Automated Sensor Polling:** GPS location, accelerometer, and movement telemetry polled during active ride sessions.
 3. **Third-Party Authentication APIs:** Account identity metadata returned by Google OAuth 2.0 services.
 
@@ -176,12 +177,12 @@ To protect user privacy and conserve bandwidth, RideOut performs processing loca
 
 ## 8. Cloud Infrastructure & Server Storage
 
-When data is transmitted to the cloud, it is encrypted in transit via HTTPS/TLS 1.3 to Google Firebase Realtime Database. Cloud storage nodes include:
+When data is transmitted to the cloud, it is encrypted in transit via HTTPS/TLS 1.3 to Google Firebase Realtime Database and Google Cloud Firestore. Cloud storage nodes include:
 
 * `users/$uid`: Display name, rider tag, vehicle category, online status, FCM token, aggregate stats, and PRO subscription status.
-* `rides/$sessionCode`: Active room metadata, start/destination pins, host settings, and participant telemetry during active rides.
-* `user_history/$uid/$sessionCode`: Completed ride summaries (distance, velocity, duration, trophies).
-* `user_saved_locations/$uid`: Private saved places.
+* `rides/$sessionCode`: Active room metadata, start/destination pins, stops and stop requests, host settings, and participant telemetry during active rides.
+* `user_history/$uid/rides/$sessionCode` (Google Cloud Firestore): Completed ride summaries (distance, velocity, duration, trophies).
+* `users/$uid/saved_locations` (Google Cloud Firestore): Private saved places.
 * `friends/$uid`, `invites/$uid`, `user_notifications/$uid`: Relationship and invite records.
 * `code_redemptions/$code_$uid`, `pro_gifts/$uid` (Google Cloud Firestore): Promo codes you redeemed and your free days of RideOut PRO.
 * `chip_wallets/$uid`, `chip_purchases/$purchase`, `chip_uses/$ride`, `claimed_purchases/$purchase` (Google Cloud Firestore): Your Pro Chip balance, your Google Play purchase records, and the rides your Pro Chips were used on.
@@ -196,6 +197,7 @@ RideOut operates a strict **Post-Session Privacy Protocol**. The moment a ride s
 ### 9.2 Data Retention Timeline
 * **Active Profile Data:** Retained for the duration of your registered account.
 * **Live GPS Coordinates:** Retained only during an active ride session; purged immediately upon session completion.
+* **Ride Stops & Stop Requests:** Kept with the ride's record after the ride ends, and deleted together with it within 30 days.
 * **Ride History & Saved Places:** Retained until manually deleted by you or upon account closure.
 * **Promo Code Records:** Retained until your account is deleted.
 * **Pro Chip Balance:** Retained until your account is deleted.
@@ -207,7 +209,7 @@ RideOut operates a strict **Post-Session Privacy Protocol**. The moment a ride s
 ## 10. Data Sharing, Disclosure & Third-Party Processors
 
 ### 10.1 Convoy Members
-During an active ride session, your display name, vehicle icon, online status, and live GPS location are shared exclusively with riders who join the same private 6-character room code.
+During an active ride session, your display name, vehicle icon, online status, and live GPS location are shared exclusively with riders who join the same private 6-character room code. The ride's stops are shared with them too. A stop you ask for is seen only by you and the Ride Master until it is approved.
 
 ### 10.2 Public Rider Search
 Your display name, unique Rider Tag (e.g., `ALEX#8920`), vehicle category, and online status are searchable by other registered users to enable friend requests. Guest accounts are excluded from search indexes.
@@ -215,9 +217,14 @@ Your display name, unique Rider Tag (e.g., `ALEX#8920`), vehicle category, and o
 ### 10.3 Third-Party Service Processors
 We share data with trusted infrastructure providers bound by strict data processing agreements:
 * **Google Cloud & Firebase (Google LLC):** Cloud hosting, database storage, user authentication, FCM notifications, and Play Integrity app check.
-* **Google Maps API (Google LLC):** Map tile rendering, reverse geocoding, and directions processing.
-* **Backend API Proxy (`onrender.com`):** Secure proxy backend for place autocomplete and geocoding requests.
+* **Google Maps API (Google LLC):** Map tile rendering, reverse geocoding, and directions processing, including directions through a ride's stops.
+* **DigitalOcean:** Hosting for our backend server, which handles place search, geocoding, directions, notifications, purchase checks, promo codes, and account deletion.
 * **Google Play / Apple App Store:** In-app purchase verification for RideOut PRO subscriptions and Pro Chips.
+
+When Google does not return enough results, the app contacts these public map services directly. The agreements above do not cover them. We do not send them your name or account, but they can see your IP address:
+
+* **OpenStreetMap Nominatim (OpenStreetMap Foundation):** The text you search for and the area around you when you look for a place or a gas station, or the coordinates of a spot when its address is looked up.
+* **OSRM (`router.project-osrm.org`):** Your route's starting point (which can be your current location), stops, and destination.
 
 ### 10.4 Statutory & Legal Disclosures
 We may disclose information if required by law, court order, subpoena, or to protect the safety of users or the public during life-threatening emergencies.
@@ -281,7 +288,12 @@ RideOut mobile applications do **NOT** use browser tracking cookies or advertisi
 
 ## 16. International Data Transfers & Cross-Border Processing
 
-Data collected by RideOut is processed on Google Cloud Infrastructure located in encrypted data centers in the United States and global edge locations. By using RideOut, you consent to cross-border data transfers protected by standard contractual clauses.
+RideOut stores your data in two countries:
+
+* **Singapore (Firebase Realtime Database):** Your account profile, live ride data such as locations and stops, friend lists, invites, and notifications. Our backend server is also in Singapore.
+* **United States (Google Cloud Firestore):** Your ride history, saved places, and purchase, Pro Chip, and promo code records, plus a copy of your rider profile and ride totals.
+
+Google may also process data in other countries to provide sign-in, notifications, and maps. By using RideOut, you consent to cross-border data transfers protected by standard contractual clauses.
 
 ---
 

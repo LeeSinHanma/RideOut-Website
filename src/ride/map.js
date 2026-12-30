@@ -24,9 +24,8 @@ const corner = (i, j) => {
 };
 const noise = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return v - Math.floor(v); };
 
-// The route, as street corners from the start to the destination.
-const turns = [[0, 16], [0, 9], [1, 9], [1, 4], [2, 4], [2, -1], [1, -1], [1, -8], [2, -8], [2, -20]];
-const route = (() => {
+// A road, from the street corners it turns at.
+const makeRoad = turns => {
   let points = [];
   for (let k = 0; k < turns.length - 1; k++) {
     const [a, b] = [turns[k], turns[k + 1]];
@@ -44,23 +43,26 @@ const route = (() => {
       return [x / 9, y / 9];
     });
   }
-  return points;
-})();
-const distances = route.reduce((all, p, i) => { all.push(i ? all[i - 1] + Math.hypot(p[0] - route[i - 1][0], p[1] - route[i - 1][1]) : 0); return all; }, []);
-export const routeLength = distances[distances.length - 1];
+  const distances = points.reduce((all, p, i) => { all.push(i ? all[i - 1] + Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0); return all; }, []);
+  return { points, distances, length: distances[distances.length - 1] };
+};
+const mainRoad = makeRoad([[0, 16], [0, 9], [1, 9], [1, 4], [2, 4], [2, -1], [1, -1], [1, -8], [2, -8], [2, -20]]);
+/** The same ride with a stop on the way: it turns off early, passes the stop, then joins the main road again. */
+export const stopRoad = makeRoad([[0, 16], [0, 9], [1, 9], [1, 4], [2, 4], [2, 1], [3, 1], [3, -1], [1, -1], [1, -8], [2, -8], [2, -20]]);
+export const stopSpot = (([x, y]) => [x + 88, y + 8])(corner(3, 0));
 
-/** Point on the route, `s` units from the start. */
-export const pointAt = s => {
-  const d = clamp(s, 0, routeLength - 1);
+/** Point on a road, `s` units from the start. */
+export const pointAt = (s, { points, distances, length } = mainRoad) => {
+  const d = clamp(s, 0, length - 1);
   let lo = 0; let hi = distances.length - 1;
   while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (distances[mid] <= d) lo = mid; else hi = mid; }
   const u = (d - distances[lo]) / (distances[hi] - distances[lo] || 1);
-  return [lerp(route[lo][0], route[hi][0], u), lerp(route[lo][1], route[hi][1], u)];
+  return [lerp(points[lo][0], points[hi][0], u), lerp(points[lo][1], points[hi][1], u)];
 };
 /** The same point, averaged along the road so the camera glides round corners. */
-export const cameraAt = (s, width = 170) => {
+export const cameraAt = (s, width = 170, road = mainRoad) => {
   let x = 0; let y = 0;
-  for (let k = -6; k <= 6; k++) { const p = pointAt(s + (k * width) / 6); x += p[0]; y += p[1]; }
+  for (let k = -6; k <= 6; k++) { const p = pointAt(s + (k * width) / 6, road); x += p[0]; y += p[1]; }
   return [x / 13, y / 13];
 };
 
@@ -77,10 +79,16 @@ export const loadMarkers = () => {
   return loading;
 };
 
-export const rider = (name, s, extra) => ({ name, s, p: pointAt(s), ...extra });
+export const rider = (name, s, extra) => ({ name, s, p: pointAt(s, extra?.road), ...extra });
 
-/** Draws one frame. Returns where each rider was drawn, and `toMap` to turn a spot on the canvas into a spot on the map. */
-export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, riders = [], markerScale = 0.5, destination, pulse, rings = [], trails = true }) {
+// The app's food icon, for a stop's pin.
+const food = new Path2D('M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z');
+
+/**
+ * Draws one frame. `lines` are the parts of roads drawn as the route, and `stop` is a pin with a name.
+ * Returns where each rider was drawn, and `toMap` to turn a spot on the canvas into a spot on the map.
+ */
+export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, riders = [], markerScale = 0.5, destination, lines = [{ to: destination }], stop, pulse, rings = [], trails = true }) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
   g.fillStyle = '#1b2536';
@@ -120,12 +128,12 @@ export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, rid
   }
 
   const thin = Math.sqrt(zoom);
-  const end = destination ?? routeLength;
-  for (const [width, color] of [[11, '#BBDEFB'], [7.5, '#448AFF']]) {
-    g.strokeStyle = color; g.lineWidth = width / thin; g.beginPath();
-    for (let s = 0; s <= end; s += 8) g.lineTo(...pointAt(s));
+  for (const { road: line = mainRoad, to = line.length, alpha = 1 } of lines) for (const [width, color] of [[11, '#BBDEFB'], [7.5, '#448AFF']]) {
+    g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = width / thin; g.beginPath();
+    for (let s = 0; s <= to; s += 8) g.lineTo(...pointAt(s, line));
     g.stroke();
   }
+  g.globalAlpha = 1;
   if (circle) {
     g.beginPath(); g.arc(...circle.p, circle.r, 0, 7);
     g.fillStyle = `${circle.color}14`; g.fill();
@@ -135,7 +143,7 @@ export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, rid
     g.lineWidth = 6 / thin;
     for (let k = 0; k < 14; k++) {
       g.globalAlpha = (1 - k / 14) * 0.95; g.strokeStyle = k < 5 ? '#22c55e' : k < 9 ? '#eab308' : '#ef4444';
-      g.beginPath(); g.moveTo(...pointAt(r.s - k * 5)); g.lineTo(...pointAt(r.s - k * 5 - 5)); g.stroke();
+      g.beginPath(); g.moveTo(...pointAt(r.s - k * 5, r.road)); g.lineTo(...pointAt(r.s - k * 5 - 5, r.road)); g.stroke();
     }
   }
   if (pulse) for (const offset of [0, 0.5]) {
@@ -155,6 +163,19 @@ export function drawMap(g, W, H, { camera, zoom, ax = 0.5, ay = 0.5, circle, rid
     const [x, y] = toScreen(pointAt(destination)); const r = 34 * markerScale;
     g.fillStyle = '#EF4444'; g.beginPath(); g.arc(x, y - r * 2.1, r, Math.PI * 0.86, Math.PI * 0.14); g.lineTo(x, y); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - r * 2.1, r * 0.38, 0, 7); g.fill();
+  }
+  if (stop) {
+    const size = markerScale * stop.size;
+    const [x, y] = toScreen(stop.p);
+    g.setTransform(size, 0, 0, size, x, y);
+    g.fillStyle = stop.color; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-8, -22, -34, -34, -34, -62); g.arc(0, -62, 34, Math.PI, 0); g.bezierCurveTo(34, -34, 8, -22, 0, 0); g.fill();
+    g.font = '700 27px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(stop.name).width + 32;
+    g.fillStyle = '#0f172aee'; g.strokeStyle = stop.color; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(-w / 2, 14, w, 44, 22); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.fillText(stop.name, 0, 37);
+    g.translate(-20, -82); g.scale(1.65, 1.65); g.fill(food);
+    g.setTransform(1, 0, 0, 1, 0, 0);
   }
   const spots = [];
   for (const r of [...riders].sort((a, b) => a.p[1] - b.p[1])) {
