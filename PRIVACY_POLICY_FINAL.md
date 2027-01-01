@@ -1,7 +1,7 @@
 # Privacy Policy for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** January 1, 2027  
+**Last Updated:** January 2, 2027  
 **Application Name:** RideOut  
 **Package Identifier:** `com.rideout.app`  
 **Data Controller / Operator:** Saiken Studio  
@@ -73,6 +73,7 @@ We collect information directly provided by you, telemetry generated automatical
 * **Authenticated Account Information:** When registering or signing in via Google Sign-In or Email/Password, we collect your email address, display name, unique Firebase User Identifier (`UID`), and profile photo URL (if provided by Google). Passwords are encrypted directly by Firebase Authentication and are never accessible to us.
 * **Guest Account Session Data:** If you utilize RideOut in Guest Mode, an anonymous session UID is generated locally. Guests are not required to provide email addresses or register public rider handles.
 * **Rider Profile & Vehicle Preferences:** Display name, active vehicle category (Motorcycle, Scooter, Bicycle, or Car), and auto-assigned unique Rider Tag (e.g., `ALEX#8920`) used for direct friend discovery.
+* **Agreement Records:** When you agree to our Terms of Service and this Privacy Policy in the app, we store the version you agreed to and the date and time, under your account's UID.
 
 ### 3.2 Real-Time Location & Telemetry Sensor Data
 * **Live GPS Coordinates:** During an active ride session, we collect real-time latitude, longitude, altitude, and accuracy radius (meters).
@@ -118,7 +119,7 @@ We collect information directly provided by you, telemetry generated automatical
 
 ### 4.1 Collection Channels
 1. **Direct User Submission:** Inputs provided when creating an account, updating profiles, saving favorite locations, planning or asking for stops, or dispatching radio signals.
-2. **Automated Sensor Polling:** GPS location, accelerometer, and movement telemetry polled during active ride sessions.
+2. **Automated Sensor Polling:** GPS location and movement telemetry polled during active ride sessions.
 3. **Third-Party Authentication APIs:** Account identity metadata returned by Google OAuth 2.0 services.
 
 ### 4.2 Lawful Bases under GDPR (Article 6)
@@ -165,8 +166,13 @@ RideOut requests specific Android and iOS runtime permissions essential for real
 ### 6.4 Screen Wake Lock (`WAKE_LOCK`)
 * **Purpose:** Keeps the display active while viewing the live navigation screen to ensure hands-free visibility while riding.
 
-### 6.5 Permissions Not Used
-RideOut does **NOT** access your device Camera, Microphone (TTS uses system voice output), Contacts, SMS, Photos/Media files, Calendar, or Biometric sensors.
+### 6.5 Camera & Photos (`CAMERA`)
+* **Purpose:** On a ride's summary, you can take a photo or choose one from your gallery for your ride story card. RideOut uses the camera only while its photo screen is open, and opens only the photo you choose.
+* **Where Photos Go:** We do not upload your photos to our servers. Your story card is saved to your gallery or shared with other apps only when you choose to.
+* **User Control:** You can refuse camera access or turn it off in your device settings. Rides work the same without it.
+
+### 6.6 Permissions Not Used
+RideOut does **NOT** access your device Microphone (TTS uses system voice output), Contacts, SMS, Calendar, or Biometric sensors.
 
 ---
 
@@ -185,7 +191,7 @@ To protect user privacy and conserve bandwidth, RideOut performs processing loca
 
 When data is transmitted to the cloud, it is encrypted in transit via HTTPS/TLS 1.3 to Google Firebase Realtime Database and Google Cloud Firestore. Cloud storage nodes include:
 
-* `users/$uid`: Display name, rider tag, vehicle category, online status, FCM token, aggregate stats, and PRO subscription status.
+* `users/$uid`: Display name, rider tag, vehicle category, online status, FCM token, aggregate stats, PRO subscription status, and your agreement records.
 * `rides/$sessionCode`: Active room metadata, start/destination pins, stops and stop requests, host settings, and participant telemetry during active rides.
 * `user_history/$uid/rides/$sessionCode` (Google Cloud Firestore): Completed ride summaries (distance, velocity, duration, trophies).
 * `users/$uid/saved_locations` (Google Cloud Firestore): Private saved places.
@@ -205,6 +211,7 @@ RideOut operates a strict **Post-Session Privacy Protocol**. The moment a ride s
 * **Live GPS Coordinates:** Retained only during an active ride session; purged immediately upon session completion.
 * **Ride Stops & Stop Requests:** Kept with the ride's record after the ride ends, and deleted together with it within 30 days.
 * **Ride History & Saved Places:** Retained until manually deleted by you or upon account closure.
+* **Agreement Records:** Retained until your account is deleted.
 * **Promo Code Records:** Retained until your account is deleted.
 * **Pro Chip Balance:** Retained until your account is deleted.
 * **Google Play Purchase Records & Pro Chip Use Records:** Kept after your account is deleted, so that a purchase or a Pro Chip cannot be counted twice and refunds can be handled.

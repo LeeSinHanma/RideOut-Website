@@ -114,7 +114,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Operator: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: January 1, 2027
+              Operator: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: January 2, 2027
             </div>
           </div>
 
@@ -266,7 +266,8 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                 <li><strong>Real-Time Location & GPS Telemetry:</strong> Latitude, longitude, altitude, heading degree, velocity, and timestamp telemetry transmitted during an active ride room session.</li>
                 <li><strong>Ride Stops:</strong> The name and coordinates of each stop planned for a ride, each gas stop, and each stop a rider asks for. For a stop you ask for, we also store your display name, your UID, the type of stop, the time, and the Ride Master's answer. While the group is at a stop, we store when it arrived and which riders are there.</li>
                 <li><strong>Account & Profile Identifiers:</strong> Email address, Google account profile picture, display name, and unique Rider Tag (e.g. <code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">ALEX#8920</code>).</li>
-                <li><strong>Device Telemetry:</strong> Device model, OS version, battery level, network connection state, and anti-spoofing integrity flags (<code className="bg-slate-900 px-1 py-0.5 rounded text-sky-400">position.isMocked</code>).</li>
+                <li><strong>Agreement Records:</strong> When you agree to our Terms of Service and this Privacy Policy in the app, we store the version you agreed to and the date and time, under your account's UID. These records are deleted with your account.</li>
+                <li><strong>Technical Diagnostics:</strong> Firebase Cloud Messaging (FCM) push tokens and Firebase App Check attestation payloads (Play Integrity on Android and App Attest on iOS).</li>
                 <li><strong>Convoy Intercom & Emergency SOS Signals:</strong> Intercom preset button triggers (Gas Stop ⛽, Hazard ⚠️, Regroup 🐢, Rest Stop ☕) and Emergency SOS beacon alerts.</li>
                 <li><strong>Saved Favorite Places:</strong> User-scoped private saved location pins (Home 🏠, Work 💼, Usual Spot 📍) stored under your account.</li>
                 <li><strong>Promo Codes:</strong> The codes you redeem, when and how many times you redeemed them, and your free days of RideOut PRO. These records are deleted with your account.</li>
@@ -295,7 +296,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                   🔒 POST-SESSION LOCATION WIPING PROTOCOL:
                 </p>
                 <p className="text-xs">
-                  RideOut enforces strict data minimization. Live latitude and longitude coordinates transmitted during a ride room session are held in temporary memory exclusively for the duration of that active ride. When the session host ends the ride, raw GPS telemetry nodes (<code className="bg-[#0B1326] px-1 py-0.5 rounded text-sky-400">rides/$code/participants</code>) are <strong>automatically and permanently purged</strong> from Firebase Realtime Database within 24 hours.
+                  RideOut enforces strict data minimization. Live latitude and longitude coordinates transmitted during a ride room session are held in temporary memory exclusively for the duration of that active ride. When the session host ends the ride, raw GPS telemetry nodes (<code className="bg-[#0B1326] px-1 py-0.5 rounded text-sky-400">rides/$code/participants</code>) are <strong>automatically and permanently purged</strong> from Firebase Realtime Database.
                 </p>
                 <p className="text-xs">
                   A ride's stops and stop requests are kept with the ride's record after the ride ends, and deleted together with it within 30 days.
