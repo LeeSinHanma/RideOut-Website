@@ -114,7 +114,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 31, 2026
+              Operator: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: January 1, 2027
             </div>
           </div>
 
@@ -247,7 +247,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                 Saiken Studio acts as the sole Data Controller for personal data processed through the RideOut application under the Philippine Data Privacy Act of 2012 (RA 10173) and global data protection regulations.
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-300">
-                <li><strong>Entity Name:</strong> Saiken Studio</li>
+                <li><strong>Operator:</strong> Saiken Studio</li>
                 <li><strong>Operating Location:</strong> Taguig City, Metro Manila, Republic of the Philippines</li>
                 <li><strong>Data Protection Officer (DPO) / Legal Contact:</strong> <a href="mailto:saikenstudio.app@gmail.com" className="text-sky-400 hover:underline">saikenstudio.app@gmail.com</a></li>
                 <li><strong>Official Repository:</strong> <a href="https://github.com/LeeSinHanma/RideOut" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">https://github.com/LeeSinHanma/RideOut</a></li>
@@ -272,6 +272,17 @@ export default function PrivacyPolicyModal({ isOpen, onClose, onSwitchToTerms })
                 <li><strong>Promo Codes:</strong> The codes you redeem, when and how many times you redeemed them, and your free days of RideOut PRO. These records are deleted with your account.</li>
                 <li><strong>Google Play Purchases &amp; Pro Chips:</strong> The product you bought, Google Play's order number and purchase token, your UID, and the date. We also store your Pro Chip balance and which rides you used Pro Chips on. Google Play handles the payment, and we never receive your card or bank details. Your balance is deleted with your account. Purchase and Pro Chip use records are kept, so that a purchase or a Pro Chip cannot be counted twice and refunds can be handled.</li>
               </ul>
+              <div className="p-4 bg-amber-950/30 border border-amber-800/60 rounded-xl text-amber-200 text-xs space-y-2">
+                <p className="font-bold uppercase tracking-wider text-amber-400">
+                  ⚠️ SOS ALERTS GO ONLY TO YOUR PACK. THEY DO NOT CALL EMERGENCY SERVICES.
+                </p>
+                <p>
+                  An SOS or breakdown alert is sent <strong>only to the other riders in your ride</strong>. RideOut does NOT call or notify 911, the police, an ambulance, or any other emergency service, and Saiken Studio does not monitor or respond to alerts.
+                </p>
+                <p>
+                  In an emergency, call 911 or your local emergency hotline yourself.
+                </p>
+              </div>
             </section>
 
             {/* Section 4: Data Retention & Post-Session Wiping */}

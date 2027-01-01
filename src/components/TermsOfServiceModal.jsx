@@ -114,7 +114,7 @@ export default function TermsOfServiceModal({ isOpen, onClose, onSwitchToPrivacy
               </div>
             </div>
             <div className="legal-metadata text-xs text-[#88929B] font-mono mt-1">
-              Legal Entity: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 31, 2026
+              Operator: Saiken Studio | Package: com.rideout.app | Effective: August 24, 2026 | Updated: December 31, 2026
             </div>
           </div>
 
@@ -270,6 +270,9 @@ export default function TermsOfServiceModal({ isOpen, onClose, onSwitchToPrivacy
                 </p>
                 <p>
                   Emergency SOS and Mechanical Breakdown beacon features within RideOut function <strong>exclusively as peer-to-peer notifications within your active app session</strong>. Triggering an SOS alert notifies <strong>only fellow RideOut users connected to your active ride room</strong>. It does NOT contact municipal police, ambulance, or official 911 emergency call centers.
+                </p>
+                <p>
+                  In any emergency, immediately dial your local emergency hotline (911).
                 </p>
               </div>
             </section>

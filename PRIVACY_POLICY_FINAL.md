@@ -1,10 +1,10 @@
 # Privacy Policy for RideOut
 
 **Effective Date:** August 24, 2026  
-**Last Updated:** December 31, 2026  
+**Last Updated:** January 1, 2027  
 **Application Name:** RideOut  
 **Package Identifier:** `com.rideout.app`  
-**Data Controller / Operating Entity:** Saiken Studio  
+**Data Controller / Operator:** Saiken Studio  
 **Official Repository & Website:** [https://github.com/LeeSinHanma/RideOut](https://github.com/LeeSinHanma/RideOut)  
 **Privacy Contact Email:** [saikenstudio.app@gmail.com](mailto:saikenstudio.app@gmail.com)  
 
@@ -37,7 +37,7 @@
 
 Welcome to **RideOut** ("we," "us," "our," or the "Application"), operated and maintained by **Saiken Studio**. RideOut is a real-time group location tracking, convoy communication, and ride session telemetry platform engineered specifically for motorcycle, scooter, bicycle, and automobile riders.
 
-This Privacy Policy governs the collection, processing, storage, transmission, protection, and deletion of personal and telemetry data when you access or use the **RideOut** mobile application (available on Google Play and Apple App Store), our official web interfaces, and associated cloud backends (collectively, the "Services").
+This Privacy Policy governs the collection, processing, storage, transmission, protection, and deletion of personal and telemetry data when you access or use the **RideOut** mobile application (available on Google Play), our official web interfaces, and associated cloud backends (collectively, the "Services").
 
 By downloading, installing, registering, or using RideOut, you acknowledge that you have read, understood, and agreed to the practices described in this Privacy Policy. If you do not agree with the terms outlined herein, please immediately cease using the Application and uninstall it from your device.
 
@@ -58,7 +58,7 @@ To ensure international compliance for global riders, RideOut aligns its operati
 
 ### 2.3 Data Controller Contact Details
 The designated Data Controller responsible for your personal information is:
-* **Entity Name:** Saiken Studio
+* **Operator:** Saiken Studio
 * **Operating Address:** Taguig City, Metro Manila, Philippines
 * **Data Protection & Privacy Email:** `saikenstudio.app@gmail.com`
 * **Official Code Repository:** `https://github.com/LeeSinHanma/RideOut`
@@ -83,6 +83,12 @@ We collect information directly provided by you, telemetry generated automatical
 ### 3.3 Convoy Communications & Safety Alerts
 * **Glove Radio Signals:** Preset walkie-talkie signal triggers (Gas Stop Needed, Hazard Ahead, Regroup, Rest Stop, Heavy Rain) including sender UID, vehicle category, and timestamp.
 * **Emergency SOS & Breakdown Beacons:** High-priority safety alerts containing alert category, optional rider text notes, and exact pinned latitude/longitude coordinates.
+
+> **SOS ALERTS GO ONLY TO YOUR PACK. THEY DO NOT CALL EMERGENCY SERVICES.**
+>
+> An SOS or breakdown alert is sent only to the other riders in your ride. RideOut does **NOT** call or notify 911, the police, an ambulance, or any other emergency service, and Saiken Studio does not monitor or respond to alerts.
+>
+> In an emergency, call 911 or your local emergency hotline yourself. See Section 4 of our [Terms of Service](TERMS_OF_SERVICE_FINAL.md).
 
 ### 3.4 User-Saved Places & Favorites
 * **Saved Spots:** Custom location records saved by users (such as Home, Work, Usual Spot, Scenic View, Gas Station, or Coffee) including custom labels, formatted addresses, and geographical coordinates. Saved places are strictly private and user-scoped.
@@ -133,7 +139,7 @@ We process your data strictly for legitimate operational, safety, and core funct
 4. **Social & Group Connectivity:** Enabling rider searches by unique Rider Tag, delivering direct ride invitations, and managing friend rosters.
 5. **Personalized Places & Ride History:** Storing private favorite spots and generating post-ride summary logs.
 6. **Infrastructure Security & Anti-Spoofing:** Enforcing Firebase App Check attestation and validating mock location flags locally to prevent GPS spoofing.
-7. **Pro Subscription Verification:** Validating RideOut PRO billing entitlements via Google Play and Apple App Store in-app purchase receipts.
+7. **Pro Subscription Verification:** Validating RideOut PRO billing entitlements via Google Play in-app purchase receipts.
 8. **Promo Codes:** Adding promo code rewards to your account and keeping each code within its limits.
 9. **Pro Chips:** Adding the Pro Chips you buy to your account, using them on rides, and returning them when a ride closes before it starts.
 
@@ -219,7 +225,7 @@ We share data with trusted infrastructure providers bound by strict data process
 * **Google Cloud & Firebase (Google LLC):** Cloud hosting, database storage, user authentication, FCM notifications, and Play Integrity app check.
 * **Google Maps API (Google LLC):** Map tile rendering, reverse geocoding, and directions processing, including directions through a ride's stops.
 * **DigitalOcean:** Hosting for our backend server, which handles place search, geocoding, directions, notifications, purchase checks, promo codes, and account deletion.
-* **Google Play / Apple App Store:** In-app purchase verification for RideOut PRO subscriptions and Pro Chips.
+* **Google Play:** In-app purchase verification for RideOut PRO subscriptions and Pro Chips.
 
 When Google does not return enough results, the app contacts these public map services directly. The agreements above do not cover them. We do not send them your name or account, but they can see your IP address:
 
