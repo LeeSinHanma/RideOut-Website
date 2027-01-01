@@ -403,7 +403,7 @@ export default function AuthActionPage({ initialMode = null, onBackToHome }) {
 
       {/* Page Footer */}
       <footer className="w-full px-6 py-4 border-t border-slate-800/80 bg-slate-950/80 text-center text-xs text-slate-500 z-10">
-        © {new Date().getFullYear()} RideOut Squad Telematics • Powered by Firebase Authentication
+        © {new Date().getFullYear()} Saiken Studio • Powered by Firebase Authentication
       </footer>
     </div>
   );
